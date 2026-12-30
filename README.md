@@ -8,6 +8,7 @@ datasets and return structured records via the Apify dataset API.
 |---|---|---|
 | [sanitary-registry-latam](https://apify.com/chroszzz/sanitary-registry-latam) | Sanitary registrations (registros sanitarios) from **INVIMA (Colombia)** and **ANVISA (Brazil)**: medicines, foods, drinks and dietary supplements, in one schema. | [Open](https://apify.com/chroszzz/sanitary-registry-latam) |
 | [sanctions-screening](https://apify.com/chroszzz/sanctions-screening) | Screen people/companies against **OFAC SDN**, **EU FSD** and **UN SC** consolidated sanctions lists with accent- and legal-suffix-aware fuzzy matching. | [Open](https://apify.com/chroszzz/sanctions-screening) |
+| [pubmed-search](https://apify.com/chroszzz/pubmed-search) | Search **PubMed** through the official NCBI E-utilities API: title, authors, journal, dates, DOI, abstract, MeSH terms and publication types in clean JSON. | [Open](https://apify.com/chroszzz/pubmed-search) |
 
 ## Example tasks (public, one click)
 
@@ -21,6 +22,12 @@ datasets and return structured records via the Apify dataset API.
 - [Cribado de 25 nombres (OFAC + EU + UN)](https://apify.com/chroszzz/sanctions-screening/screen-25-nombres-ofac-eu-un)
 - [Verificar un nombre](https://apify.com/chroszzz/sanctions-screening/verificar-un-nombre)
 - [Cribar 10 empresas de LatAm](https://apify.com/chroszzz/sanctions-screening/cribar-empresas-latam)
+
+**PubMed Search**
+- [GLP-1 & obesity — PubMed articles](https://apify.com/chroszzz/pubmed-search/glp-1-obesity-articles)
+- [CAR-T trials — newest articles](https://apify.com/chroszzz/pubmed-search/car-t-trials-latest)
+- [Semaglutida y pérdida de peso](https://apify.com/chroszzz/pubmed-search/semaglutide-weight-loss)
+- [Alzheimer — biomarcadores en sangre](https://apify.com/chroszzz/pubmed-search/alzheimer-blood-biomarkers)
 
 ## Input examples
 
@@ -43,6 +50,19 @@ datasets and return structured records via the Apify dataset API.
   "names": ["Banco Nacional de Cuba", "Acme S.A.S.", "Viktor Petrov"],
   "threshold": 0.85,
   "maxMatchesPerName": 2
+}
+```
+
+`pubmed-input.json`
+
+```json
+{
+  "query": "GLP-1 obesity",
+  "maxResults": 25,
+  "dateFrom": "2020",
+  "dateTo": "2026",
+  "sort": "relevance",
+  "includeAbstracts": true
 }
 ```
 
@@ -74,6 +94,7 @@ No subscription is needed to call the actors; you only pay for the events used.
 - **OFAC SDN** — `sdn.csv` + `alt.csv` from the US Treasury.
 - **EU FSD** — European Union consolidated financial sanctions list (XML).
 - **UN SC** — United Nations Security Council consolidated list (XML).
+- **PubMed / MEDLINE** — NCBI E-utilities (`esearch.fcgi` + `efetch.fcgi`).
 
 Every record includes a `source_url` pointing at the official dataset.
 
