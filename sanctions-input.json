@@ -1,0 +1,5 @@
+{
+  "names": ["Banco Nacional de Cuba", "Acme S.A.S.", "Viktor Petrov"],
+  "threshold": 0.85,
+  "maxMatchesPerName": 2
+}
