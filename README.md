@@ -29,6 +29,14 @@ datasets and return structured records via the Apify dataset API.
 - [Semaglutida y pérdida de peso](https://apify.com/chroszzz/pubmed-search/semaglutide-weight-loss)
 - [Alzheimer — biomarcadores en sangre](https://apify.com/chroszzz/pubmed-search/alzheimer-blood-biomarkers)
 
+**OpenAlex Search**
+- [LLM & education — OpenAlex works](https://apify.com/chroszzz/openalex-search/llm-education-works)
+- [GLP-1 obesity — most cited works](https://apify.com/chroszzz/openalex-search/glp1-obesity-most-cited)
+
+**openFDA Search**
+- [FDA — drug recalls Class I](https://apify.com/chroszzz/openfda-search/drug-recalls-class-i)
+- [FDA — food recalls 2024](https://apify.com/chroszzz/openfda-search/food-recalls-recent)
+
 ## Input examples
 
 `sanitary-input.json`
@@ -66,6 +74,16 @@ datasets and return structured records via the Apify dataset API.
 }
 ```
 
+`openfda-input.json`
+
+```json
+{
+  "endpoint": "drug_enforcement",
+  "search": "classification:\"Class I\"",
+  "maxResults": 25
+}
+```
+
 ## Run from the API (or any Apify client)
 
 ```bash
@@ -95,6 +113,8 @@ No subscription is needed to call the actors; you only pay for the events used.
 - **EU FSD** — European Union consolidated financial sanctions list (XML).
 - **UN SC** — United Nations Security Council consolidated list (XML).
 - **PubMed / MEDLINE** — NCBI E-utilities (`esearch.fcgi` + `efetch.fcgi`).
+- **OpenAlex** — free open scholarly index (api.openalex.org).
+- **openFDA** — official U.S. FDA open API (recalls, NDC, labels, 510(k), classifications).
 
 Every record includes a `source_url` pointing at the official dataset.
 
